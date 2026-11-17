@@ -63,11 +63,39 @@ r.dev;                    // { wallet, amount, pct }
 r.holders;                // [{ rank, owner, amount, pct, kind, isDev, accounts }]
 r.blix;                   // the coin's page on Blix
 
-// How many wallets hold it at all (one large getProgramAccounts: paid RPC only).
+// How many token accounts hold a balance (one large getProgramAccounts: paid RPC only).
 const { holders } = await countHolders("<mint>", { rpcUrl });
 ```
 
 `kind` is `"wallet"`, `"pump.fun bonding curve"` or `"program (pool, vault or lock)"`.
+
+## Examples
+
+Runnable scripts in [`examples/`](examples):
+
+| Script | Needs | What it shows |
+|---|---|---|
+| [`offline-summary.js`](examples/offline-summary.js) | nothing | `summarize()` on recorded answers: accounts merged by wallet, the bonding curve labelled |
+| [`basic.js`](examples/basic.js) | `SOLANA_RPC_URL` with a key | The ten biggest holders of a mint and the top-10 shares |
+| [`dev-share.js`](examples/dev-share.js) | `SOLANA_RPC_URL` with a key | How much a developer wallet still holds, and its rank |
+
+```bash
+node examples/offline-summary.js
+SOLANA_RPC_URL="https://mainnet.helius-rpc.com/?api-key=YOUR_KEY" node examples/basic.js <mint>
+```
+
+## API
+
+| Export | |
+|---|---|
+| `topHolders(mint, options?)` | The biggest holders by wallet, top-10 shares, dev share. 3–4 RPC calls. |
+| `countHolders(mint, options?)` | How many token accounts of the mint hold a balance. One `getProgramAccounts`. |
+| `summarize(input)` | The pure step behind `topHolders`: RPC answers in, holder summary out. |
+| `pumpCurveAddress(mint)` | A mint's pump.fun bonding-curve address, derived offline. |
+| `isOnCurve(bytes)` | Whether 32 bytes are a wallet key (on the ed25519 curve) rather than a program address. |
+| `PUBLIC_RPC` | The public mainnet endpoint, the default `rpcUrl`. |
+
+Options are `rpcUrl`, `dev` (topHolders only), `commitment`, `fetch` and `timeoutMs`. Every field, option and error message is in [docs/API.md](docs/API.md). TypeScript declarations ship in [`index.d.ts`](index.d.ts).
 
 ## How it works
 
@@ -80,11 +108,15 @@ Three RPC calls, four with a dev wallet:
 
 Accounts are then merged by owner. An owner that is not a point on the ed25519 curve cannot be a wallet with a private key: it is a program-derived address, which means a pool, a bonding curve, a vault or a lock. Those are labelled and left out of `top10Pct`. A coin's own pump.fun bonding curve is recognised by deriving its address from the mint.
 
-## Limits
+## Limitations
 
 - The RPC reports only the 20 largest token accounts, so `holders` is the top of the list. That is enough for a top-10 share; it is not every holder.
 - A program-owned account is not always harmless: a team's multisig or a vesting contract is also program-owned. `kind` tells you it is not a plain wallet; it does not tell you whose it is.
-- `countHolders` scans every token account of the mint. Most free endpoints refuse it, and for a large coin the answer is big.
+- `countHolders` scans every token account of the mint. Most free endpoints refuse it, and for a large coin the answer is big. It counts token accounts with a balance, so a wallet with two accounts for the same mint counts twice.
+- The public endpoint (`https://api.mainnet-beta.solana.com`) refuses `getTokenLargestAccounts`, so `topHolders` and the CLI need your own RPC URL. Only `summarize`, `pumpCurveAddress` and `isOnCurve` work with no RPC at all.
+- There is no retry: one rate-limited or failed call fails the whole result. Errors are plain `Error`s with a message, not typed classes.
+- Supply and the largest accounts are read in parallel, so on a coin trading fast they can be a slot apart. `slot` is the slot of the largest-accounts answer.
+- Amounts are JavaScript numbers in UI units, so very large raw balances (above 2^53 base units) lose their last digits.
 
 ## What this is not
 
@@ -118,7 +150,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in the [Discord](https://di
 
 <a href="https://github.com/blixvip/sol-holders/graphs/contributors"><img src="https://contrib.rocks/image?repo=blixvip/sol-holders" alt="Contributors to sol-holders"></a>
 
-## More from Blix
+## Related projects
 
 | | |
 |---|---|
@@ -127,6 +159,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in the [Discord](https://di
 | [solana-swap-parser](https://github.com/blixvip/solana-swap-parser) | What a Solana transaction traded: wallet, sold, bought, price, DEX |
 | [solana-rpc-pool](https://github.com/blixvip/solana-rpc-pool) | A Solana RPC load balancer: several endpoints, rate limits, failover |
 | [solana-ws-keepalive](https://github.com/blixvip/solana-ws-keepalive) | Solana WebSocket subscriptions that reconnect on their own |
+<!-- related:new -->
+
+## More from Blix
 
 **[Blix](https://blixvip.com)** is a Solana memecoin terminal with 0% fees on every trade: every pump.fun launch live, AI coin ratings, narratives, wallet and X tracking, and one-click trading.
 
