@@ -132,6 +132,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in the [Discord](https://di
 
 - Website: **https://blixvip.com**
 - This project's page: https://blixvip.github.io/sol-holders/
+- Guide: [How to calculate a Solana token's top 10 holders percentage (and why explorers overstate it)](https://blixvip.github.io/sol-holders/solana-token-top-10-holders-percentage.html)
 - Public API: https://blixvip.com/api &nbsp;·&nbsp; MCP server for AI agents: https://blixvip.com/mcp
 - More open source from the same team: https://github.com/blixvip
 - Questions, ideas, or help with this library: **[discord.gg/grokbot](https://discord.gg/grokbot)**

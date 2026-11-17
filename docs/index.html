@@ -33,7 +33,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:v
 </head>
 <body>
 <main>
-<nav><a class="brand" href="https://blixvip.com">BLIX open source</a><a href="https://github.com/blixvip/sol-holders">GitHub</a><a href="https://github.com/blixvip/sol-holders/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">Good first issues</a><a href="https://discord.gg/grokbot">Discord</a><a href="https://blixvip.com">blixvip.com</a></nav>
+<nav><a class="brand" href="https://blixvip.github.io/">BLIX open source</a><a href="https://github.com/blixvip/sol-holders">GitHub</a><a href="https://github.com/blixvip/sol-holders/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22">Good first issues</a><a href="https://discord.gg/grokbot">Discord</a><a href="https://blixvip.com">blixvip.com</a></nav>
 <h1>sol-holders</h1>
 <p class="tag">Top holders of any Solana token</p>
 <p class="lead">The biggest holders by wallet, the top 10 holder percentage with liquidity pools and bonding curves left out, and the developer's share. SPL and Token-2022. Zero dependencies.</p>
@@ -50,6 +50,8 @@ const r = await topHolders("&lt;mint&gt;", { rpcUrl });
 console.log(r.top10Pct, r.programPct, r.holders);</code></pre>
 <p>Full documentation, the API and the FAQ are in the <a href="https://github.com/blixvip/sol-holders#readme">README</a>. It is MIT licensed and has no dependencies.</p>
 <a class="hero" href="https://blixvip.com"><img src="https://raw.githubusercontent.com/blixvip/sol-holders/main/assets/blix-hero.jpg" alt="BLIX: AI-powered Solana memecoin terminal. Trade memes first." width="1600" height="900" loading="lazy"></a>
+<h2>Guide</h2>
+<p><a href="solana-token-top-10-holders-percentage.html">How to calculate a Solana token's top 10 holders percentage (and why explorers overstate it)</a></p>
 <h2>From the team behind Blix</h2>
 <p>sol-holders is a small, open piece of what runs behind <a href="https://blixvip.com">Blix</a>, the AI-powered Solana memecoin terminal with 0% fees: every pump.fun launch live, AI coin ratings, narratives, wallet and X tracking, and one-click trading. If you want the result rather than the plumbing, <a href="https://blixvip.com">use Blix</a>. There is also a <a href="https://blixvip.com/api">public API</a> and an <a href="https://blixvip.com/mcp">MCP server</a> for AI agents.</p>
 <h2>Contribute</h2>
