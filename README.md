@@ -116,6 +116,8 @@ Pull requests are welcome, and this is a good first open source project: the who
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Questions go in the [Discord](https://discord.gg/grokbot).
 
+Prefer GitLab? The same code is mirrored at [gitlab.com/blix_vip/sol-holders](https://gitlab.com/blix_vip/sol-holders), and merge requests there are welcome too. Issues are tracked on GitHub.
+
 <a href="https://github.com/blixvip/sol-holders/graphs/contributors"><img src="https://contrib.rocks/image?repo=blixvip/sol-holders" alt="Contributors to sol-holders"></a>
 
 ## More from Blix

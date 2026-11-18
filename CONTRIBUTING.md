@@ -27,6 +27,14 @@ Node 22 or newer is the easiest. That is the whole toolchain.
 - **Small and plain.** One change per pull request. Comments say why, not what.
 - `npm test` passes.
 
+## On GitLab
+
+The same code is at https://gitlab.com/blix_vip/sol-holders, and a merge request there is as good as a pull request on GitHub.
+
+- Fork it on GitLab, push a branch, open a merge request against `main`. The rules above are the same.
+- The task list lives on GitHub. If your change closes an issue, paste the GitHub issue link in the merge request.
+- A merged change lands in both places with you as the author of the commit.
+
 ## What you get
 
 - Your name in the release notes of the version your change ships in.
