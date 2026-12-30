@@ -1,18 +1,47 @@
 {
   "name": "sol-holders",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Top holders of any Solana token: holder list by wallet, top 10 holder percentage without pools and bonding curves, dev share. Zero dependencies. By Blix.",
   "type": "module",
   "main": "src/index.js",
   "exports": "./src/index.js",
-  "bin": { "sol-holders": "bin/cli.js" },
-  "files": ["src", "bin", "README.md", "LICENSE"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=20" },
-  "keywords": ["solana", "token-holders", "top-holders", "holder-distribution", "spl-token", "token-2022", "pump.fun", "memecoin", "rug-check", "rpc", "crypto", "blix"],
+  "bin": {
+    "sol-holders": "bin/cli.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "solana",
+    "token-holders",
+    "top-holders",
+    "holder-distribution",
+    "spl-token",
+    "token-2022",
+    "pump.fun",
+    "memecoin",
+    "rug-check",
+    "rpc",
+    "crypto",
+    "blix"
+  ],
   "author": "Blix (https://blixvip.com)",
   "license": "MIT",
   "homepage": "https://blixvip.com",
-  "repository": { "type": "git", "url": "git+https://github.com/blixvip/sol-holders.git" },
-  "bugs": { "url": "https://github.com/blixvip/sol-holders/issues" }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blixvip/sol-holders.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blixvip/sol-holders/issues"
+  }
 }
