@@ -68,3 +68,31 @@ test("countHolders counts accounts with a balance", async () => {
   const r = await countHolders(MINT, { fetch: fakeRpc({ getAccountInfo: { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" } }, getProgramAccounts: [bal(5), bal(0), bal(9)] }) });
   assert.deepEqual([r.accounts, r.holders], [3, 2]);
 });
+
+test("random balance slices and malformed RPC rows never leak a TypeError (seed 3219)", async () => {
+  let seed = 3219;
+  const byte = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) >>> 24;
+  const invalid = [null, {}, { account: {} }, { account: { data: [] } }, { account: { data: [42] } }];
+  for (const value of [null, {}, "invalid"]) {
+    const fetch = fakeRpc({ getAccountInfo: { value: { owner: "token-program" } }, getProgramAccounts: value });
+    await assert.rejects(countHolders(MINT, { fetch }), /expected an array/);
+  }
+  for (let i = 0; i < 2500; i++) {
+    const bytes = Buffer.from(Array.from({ length: byte() % 17 }, byte));
+    if (i % 7 === 0) bytes.fill(0);
+    const row = { account: { data: [bytes.toString("base64"), "base64"] } };
+    const malformed = i % 5 === 0;
+    const fetch = fakeRpc({
+      getAccountInfo: { value: { owner: "token-program" } },
+      getProgramAccounts: malformed ? [row, invalid[byte() % invalid.length]] : [row],
+    });
+    if (malformed) {
+      await assert.rejects(countHolders(MINT, { fetch }), err =>
+        err.constructor === Error && /getProgramAccounts/.test(err.message));
+      continue;
+    }
+    const result = await countHolders(MINT, { fetch });
+    const positive = bytes.length >= 8 && bytes.subarray(0, 8).some(b => b !== 0);
+    assert.deepEqual(result, { mint: MINT, accounts: 1, holders: Number(positive) });
+  }
+});
