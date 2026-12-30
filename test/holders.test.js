@@ -24,6 +24,15 @@ test("accounts are merged by wallet; the curve is named and left out of the top-
   assert.equal(r.blix, `https://blixvip.com/#/coin/${MINT}`);
 });
 
+test("one wallet with three accounts appears once with every address and the total", () => {
+  const largest = [30, 20, 10, 5].map((uiAmount, i) => ({ address: "a" + i, uiAmount }));
+  const { holders } = summarize({ mint: MINT, supply: 100, largest, owners: { a0: W1, a1: W2, a2: W1, a3: W1 } });
+  const matches = holders.filter(h => h.owner === W1);
+  assert.equal(matches.length, 1);
+  assert.equal(matches[0].amount, 45);
+  assert.deepEqual(matches[0].accounts, ["a0", "a2", "a3"]);
+});
+
 test("any program-owned account counts as a program, not only pump.fun's", () => {
   const other = pumpCurveAddress("G71iRHbh9FYPqVF5zDy3Zb4HRZkJV31Sg2MHpm3tpump");   // off the ed25519 curve, like a pool's vault
   assert.equal(isOnCurve(Buffer.alloc(32, 7)), isOnCurve(Buffer.alloc(32, 7)));
