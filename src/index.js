@@ -100,9 +100,17 @@ export async function countHolders(mint, { rpcUrl = PUBLIC_RPC, commitment = "co
   if (program === TOKEN_PROGRAM) filters.unshift({ dataSize: 165 });
   // Only the 8 bytes of each account's balance are asked for.
   const accounts = await rpc(rpcUrl, "getProgramAccounts", [program, { encoding: "base64", commitment, filters, dataSlice: { offset: 64, length: 8 } }], { timeoutMs: 60_000, ...net });
+  if (!Array.isArray(accounts)) throw new Error("invalid getProgramAccounts response: expected an array");
   let holding = 0;
-  for (const a of accounts || []) { const b = Buffer.from(a.account.data[0], "base64"); if (b.length >= 8 && b.readBigUInt64LE(0) > 0n) holding++; }
-  return { mint, accounts: (accounts || []).length, holders: holding };
+  for (const row of accounts) {
+    const data = row?.account?.data;
+    if (!Array.isArray(data) || typeof data[0] !== "string") {
+      throw new Error("invalid getProgramAccounts response: missing account data");
+    }
+    const balance = Buffer.from(data[0], "base64");
+    if (balance.length >= 8 && balance.readBigUInt64LE(0) > 0n) holding++;
+  }
+  return { mint, accounts: accounts.length, holders: holding };
 }
 
 export { isOnCurve } from "./solana.js";
